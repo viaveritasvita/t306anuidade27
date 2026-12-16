@@ -1,0 +1,416 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Painel do Tesoureiro · Anuidade 2027 · T306</title>
+<meta name="theme-color" content="#2f3a52">
+<link rel="icon" type="image/png" sizes="48x48" href="assets/icone-48.png">
+<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700&family=Source+Serif+4:wght@400;600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --vinho:#2f3a52; --vinho-2:#161b26; --ouro:#c9a24b; --ouro-claro:#e6cd94; --ouro-velho:#8a6828;
+  --tinta:#2b1418; --suave:#5f4a4d; --marfim:#faf6ef; --marfim-2:#f2e9da; --linha:rgba(154,123,46,.35);
+  --verde:#1a5c2a; --verde-bg:#e3f1e6; --ambar:#8a5c12; --ambar-bg:#fdf3d8; --verm:#8e2525; --verm-bg:#f7e0e0;
+}
+*{box-sizing:border-box}
+body{margin:0;background:var(--marfim);color:var(--tinta);font-family:'Source Serif 4',Georgia,serif;font-size:16px}
+.capa{background:linear-gradient(180deg,var(--vinho),var(--vinho-2));color:var(--ouro-claro);text-align:center;padding:18px 16px 16px;border-bottom:2px solid var(--ouro)}
+.capa .brs{display:flex;justify-content:center;gap:10px;margin-bottom:6px}
+.capa .brs img{width:54px;height:54px;border-radius:50%;background:#fff;padding:2px}
+.capa small{font-family:'Cinzel',serif;letter-spacing:.24em;text-transform:uppercase;font-size:11px;color:var(--ouro)}
+.capa h1{font-family:'Cinzel',serif;margin:6px 0 0;font-size:22px;letter-spacing:.06em}
+.wrap{max-width:1180px;margin:0 auto;padding:16px}
+.login{max-width:360px;margin:40px auto;background:#fff;border:1px solid var(--linha);border-radius:12px;padding:22px;text-align:center}
+.login input{width:100%;min-height:46px;padding:8px 12px;font:inherit;border:1px solid var(--linha);border-radius:8px;background:var(--marfim);margin:10px 0}
+.btn{font-family:'Cinzel',serif;font-size:12px;letter-spacing:.1em;text-transform:uppercase;padding:10px 15px;border-radius:999px;border:1px solid var(--vinho);background:var(--vinho);color:var(--ouro-claro);cursor:pointer;text-decoration:none;display:inline-flex;align-items:center;justify-content:center;white-space:nowrap}
+.btn.claro{background:#fff;color:var(--vinho);border-color:var(--linha)}
+.btn.wa{background:#1f8f4e;border-color:#17733e;color:#fff}
+.btn.ok{background:var(--verde);border-color:var(--verde);color:#fff}
+.btn.mini{font-size:10.5px;padding:7px 11px}
+.btn:disabled{opacity:.5;cursor:default}
+.barra{display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:space-between;margin:6px 0 14px}
+.barra .grupo{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+select,input[type=search]{font:inherit;min-height:42px;padding:6px 12px;border:1px solid var(--linha);border-radius:8px;background:#fff}
+.upd{font-size:13px;color:var(--suave)}
+.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:10px;margin-bottom:16px}
+.kpi{background:#fff;border:1px solid var(--linha);border-radius:12px;padding:14px}
+.kpi .n{font-family:'Cinzel',serif;font-weight:700;font-size:24px;color:var(--vinho);line-height:1.1;font-variant-numeric:tabular-nums}
+.kpi .n small{font-size:12px;color:var(--suave);font-family:'Source Serif 4',serif;font-weight:400}
+.kpi .l{font-size:13px;color:var(--suave);margin-top:4px}
+.kpi.ok .n{color:var(--verde)} .kpi.amb .n{color:var(--ambar)} .kpi.err .n{color:var(--verm)}
+.tabela{background:#fff;border:1px solid var(--linha);border-radius:12px;overflow:auto}
+table{width:100%;border-collapse:collapse;font-size:14.5px}
+th{font-family:'Cinzel',serif;font-weight:600;font-size:10.5px;letter-spacing:.1em;text-transform:uppercase;color:var(--ouro-velho);text-align:left;padding:10px 12px;background:var(--marfim-2);border-bottom:1px solid var(--linha);white-space:nowrap}
+td{padding:9px 12px;border-bottom:1px solid #efe7d2;vertical-align:top}
+tr:last-child td{border-bottom:0}
+td.num{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+td.acoes{white-space:nowrap}
+td.acoes .btn{margin:0 4px 4px 0}
+.cod{font-family:'Cinzel',serif;font-weight:700;letter-spacing:.08em;color:var(--vinho);white-space:nowrap}
+.pess{white-space:pre-line;color:var(--suave);font-size:13px}
+.badge{display:inline-block;padding:3px 10px;border-radius:999px;font-family:'Cinzel',serif;font-size:10px;letter-spacing:.06em;text-transform:uppercase;white-space:nowrap;background:#eee;color:#555}
+.badge.ok{background:var(--verde-bg);color:var(--verde)} .badge.inf{background:var(--ambar-bg);color:var(--ambar)}
+.badge.gerado{background:#efe9de;color:#7a6a5a} .badge.err{background:var(--verm-bg);color:var(--verm)} .badge.isento{background:#e6ecf5;color:#33507a}
+.sig{display:inline-block;margin-top:4px;color:var(--ouro-velho);font-size:13px}
+.wa-l{color:var(--verde);text-decoration:none;white-space:nowrap}
+.vazio{padding:30px;text-align:center;color:var(--suave);font-style:italic}
+.erro{color:var(--verm);margin-top:8px}
+.ajuda{font-size:13.5px;color:var(--suave);margin-top:14px}
+.aviso-teste{background:var(--ambar-bg);color:var(--ambar);border:1px solid rgba(200,146,44,.4);border-radius:10px;padding:8px 12px;margin:0 0 12px;font-size:14px}
+/* fila de cobrança */
+.fila{background:#fff;border:2px solid var(--ouro);border-radius:12px;padding:14px;margin:0 0 16px}
+.fila[hidden]{display:none}
+.fila h2{font-family:'Cinzel',serif;font-size:16px;margin:0 0 4px;color:var(--vinho)}
+.fila .topo{display:flex;flex-wrap:wrap;gap:8px;align-items:center;justify-content:space-between;margin-bottom:10px}
+.fila ol{margin:0;padding-left:22px}
+.fila li{padding:8px 0;border-bottom:1px solid #efe7d2}
+.fila li.feito{opacity:.55}
+.fila li.feito .nm::after{content:'  · enviada';color:var(--verde);font-size:13px}
+.fila .nm{font-weight:600}
+.fila pre{white-space:pre-wrap;font-family:inherit;font-size:13.5px;background:var(--marfim);border-radius:8px;padding:8px 10px;margin:6px 0;color:var(--suave);max-height:7.5em;overflow:auto}
+.toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%);background:var(--vinho);color:#fff;padding:9px 18px;border-radius:999px;opacity:0;transition:opacity .2s;pointer-events:none;font-size:14px}
+.toast.on{opacity:1}
+@media print{.barra .grupo:last-child,.login,td.acoes,th.acoes,.fila{display:none}.capa{padding:8px}}
+</style>
+</head>
+<body>
+<div class="capa">
+  <div class="brs"><img src="assets/brasao-t306.png" alt=""></div>
+  <small>Anuidade 2027 · Tabernáculo Dom Aquino Corrêa nº 306</small>
+  <h1>Painel do Tesoureiro</h1>
+</div>
+
+<div class="wrap">
+  <div class="login" id="login">
+    <p>Acesso da Tesouraria.</p>
+    <form id="fLogin">
+      <input type="password" id="senha" placeholder="Senha do painel" autocomplete="current-password" required>
+      <button class="btn" type="submit">Entrar</button>
+    </form>
+    <p class="erro" id="erroLogin" hidden></p>
+    <p class="ajuda" id="dicaTeste" hidden></p>
+  </div>
+
+  <div id="conteudo" hidden>
+    <p class="aviso-teste" id="avisoTeste" hidden>Modo de teste: dados fictícios de mock.js. Nada aqui vai para a planilha.</p>
+    <div class="barra">
+      <div class="grupo">
+        <select id="fRef" aria-label="Filtrar por cobrança"><option value="">Todas as cobranças</option></select>
+        <select id="fStatus" aria-label="Filtrar por situação">
+          <option value="">Todas as situações</option>
+          <option value="aberto">Em aberto (inclui Pix gerado)</option>
+          <option>Em aberto</option><option>Pix gerado</option><option>Pagamento informado</option>
+          <option>Confirmado</option><option>Isento</option><option>A confirmar</option>
+        </select>
+        <input type="search" id="fBusca" placeholder="Buscar nome ou código" aria-label="Buscar">
+      </div>
+      <div class="grupo">
+        <span class="upd">Atualizado <b id="upd">—</b></span>
+        <button class="btn" id="btnCobrarTodos">Cobrar todos em aberto</button>
+        <button class="btn claro" id="btnAtualizar">Atualizar</button>
+        <button class="btn claro" id="btnRelatorio">Relatório para o grupo</button>
+        <button class="btn claro" id="btnCsv">Exportar CSV</button>
+        <button class="btn claro" onclick="window.print()">Imprimir</button>
+      </div>
+    </div>
+
+    <section class="fila" id="fila" hidden>
+      <div class="topo">
+        <div>
+          <h2>Cobrança em sequência</h2>
+          <span class="upd" id="filaInfo"></span>
+        </div>
+        <div>
+          <a class="btn wa" id="filaProximo" href="#" target="_blank" rel="noopener">Abrir o próximo no WhatsApp</a>
+          <button class="btn claro" id="filaFechar">Fechar</button>
+        </div>
+      </div>
+      <ol id="filaLista"></ol>
+    </section>
+
+    <div class="kpis" id="kpis"></div>
+    <div class="tabela" id="tabela"></div>
+    <p class="ajuda">Cobrar abre o WhatsApp do irmão com a mensagem e o link pessoal prontos; é só tocar em enviar.
+      Confirmar marca o pagamento como conferido no extrato (pede uma observação opcional). A planilha guarda tudo, aba <b>Membros</b>.</p>
+  </div>
+</div>
+<div class="toast" id="toast"></div>
+
+<script src="anuidades-config.js"></script>
+<script src="mock.js"></script>
+<script src="comum.js"></script>
+<script>
+(function () {
+  var A = window.ANU;
+  var KEY = A.prefixo + '.painel';
+  var OF = A.unica; // site de uma oficina só
+  if (OF) {
+    document.documentElement.style.setProperty('--vinho', OF.cores.escuro);
+    document.documentElement.style.setProperty('--vinho-2', OF.cores.fundo);
+    document.querySelector('meta[name="theme-color"]').content = OF.cores.escuro;
+  }
+  var DADOS = [];
+  var FILA = [];
+  var $ = function (s) { return document.querySelector(s); };
+  var esc = function (s) { return String(s == null ? '' : s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;'); };
+  var brl = A.brl;
+  var CLS = { 'Confirmado': 'ok', 'Pagamento informado': 'inf', 'Pix gerado': 'gerado', 'Em aberto': 'err', 'Isento': 'isento', 'A confirmar': '' };
+  var ABERTO = function (m) { return m['Status'] === 'Em aberto' || m['Status'] === 'Pix gerado'; };
+
+  function senha() { try { return sessionStorage.getItem(KEY) || ''; } catch (e) { return ''; } }
+  function linkPessoal(cod) { return A.linkPessoal(cod); } // urlPublica do config
+  function whats(m) {
+    var w = String(m['WhatsApp'] || '').replace(/\D/g, '');
+    if (w.length === 10 || w.length === 11) w = '55' + w;
+    return w.length >= 12 ? w : '';
+  }
+  function urlCobranca(m) {
+    var w = whats(m);
+    return w ? 'https://wa.me/' + w + '?text=' + encodeURIComponent(A.mensagem(m, linkPessoal(m['Código']))) : '';
+  }
+  function dataCurta(v) {
+    if (!v) return '';
+    var d = new Date(v);
+    return isNaN(d) ? String(v) : d.toLocaleDateString('pt-BR');
+  }
+
+  function carregar() {
+    $('#tabela').innerHTML = '<div class="vazio">Carregando…</div>';
+    return A.get({ acao: 'listar', chave: senha() }).then(function (j) {
+      if (!j.ok) throw new Error(j.erro || 'erro');
+      DADOS = j.membros || [];
+      $('#upd').textContent = new Date().toLocaleString('pt-BR');
+      $('#login').hidden = true; $('#conteudo').hidden = false;
+      $('#avisoTeste').hidden = !A.MOCK;
+      var refs = {};
+      DADOS.forEach(function (m) { if (m['Referência']) refs[m['Referência']] = 1; });
+      var sel = $('#fRef'), atual = sel.value;
+      sel.innerHTML = '<option value="">Todas as cobranças</option>' + Object.keys(refs).map(function (r) { return '<option>' + esc(r) + '</option>'; }).join('');
+      sel.value = refs[atual] ? atual : '';
+      render();
+    });
+  }
+
+  function filtrados(semStatus) {
+    var rf = $('#fRef').value, st = $('#fStatus').value, q = $('#fBusca').value.trim().toLowerCase();
+    return DADOS.filter(function (m) {
+      if (rf && m['Referência'] !== rf) return false;
+      if (!semStatus && st) {
+        if (st === 'aberto') { if (!ABERTO(m)) return false; }
+        else if (m['Status'] !== st) return false;
+      }
+      if (!semStatus && q && (String(m['Nome']) + ' ' + m['Código']).toLowerCase().indexOf(q) < 0) return false;
+      return true;
+    });
+  }
+
+  function render() {
+    var base = filtrados(true);
+    var cnt = function (f) { return base.filter(f).length; };
+    var soma = function (arr, f) { return arr.reduce(function (s, m) { return s + (f(m) || 0); }, 0); };
+    var valorBase = function (m) { return A.valorPix(m['Oficina'], m['Referência'], m['Valor (R$)']); };
+    var cobraveis = base.filter(function (m) { return m['Status'] !== 'Isento'; });
+    var semValor = cobraveis.filter(function (m) { return valorBase(m) == null; }).length;
+    var conf = base.filter(function (m) { return m['Status'] === 'Confirmado'; });
+    $('#kpis').innerHTML = [
+      ['Membros', base.length, ''],
+      ['Pagos (confirmados)', conf.length, 'ok'],
+      ['Pagamento informado', cnt(function (m) { return m['Status'] === 'Pagamento informado'; }), 'amb'],
+      ['Em aberto', cnt(ABERTO), 'err'],
+      ['A confirmar · Isentos', cnt(function (m) { return m['Status'] === 'A confirmar'; }) + ' · ' + cnt(function (m) { return m['Status'] === 'Isento'; }), ''],
+      ['Valor previsto', brl(soma(cobraveis, valorBase)) + (semValor ? ' <small>+ ' + semValor + ' sem valor em R$</small>' : ''), ''],
+      ['Valor recebido', brl(soma(conf, function (m) { return Number(m['Valor do Pix (R$)']) || valorBase(m); })), 'ok'],
+    ].map(function (k) { return '<div class="kpi ' + k[2] + '"><div class="n">' + k[1] + '</div><div class="l">' + k[0] + '</div></div>'; }).join('');
+
+    var lista = filtrados(false);
+    if (!lista.length) { $('#tabela').innerHTML = '<div class="vazio">Nenhum membro neste filtro.</div>'; return; }
+    $('#tabela').innerHTML = '<table><thead><tr><th>Código</th><th>Situação</th><th>Irmão</th><th>Valor</th><th>WhatsApp</th><th class="acoes">Ações</th></tr></thead><tbody>'
+      + lista.map(function (m) {
+        var w = whats(m), st = m['Status'], cod = esc(m['Código']);
+        var vb = valorBase(m);
+        var valor = Number(m['Valor do Pix (R$)']) ? brl(m['Valor do Pix (R$)']) : (vb == null ? '<span class="pess">a definir</span>' : brl(vb));
+        var acoes = '';
+        if (ABERTO(m) && w) acoes += '<a class="btn wa mini" data-cobrar="' + cod + '" href="' + esc(urlCobranca(m)) + '" target="_blank" rel="noopener">Cobrar</a>';
+        if (ABERTO(m)) acoes += '<button class="btn claro mini" data-copiar="' + cod + '">Copiar mensagem</button>';
+        if (ABERTO(m) || st === 'Pagamento informado') acoes += '<button class="btn ' + (st === 'Pagamento informado' ? 'ok' : 'claro') + ' mini" data-confirmar="' + cod + '">Confirmar</button>';
+        if (st !== 'Isento' && st !== 'Confirmado') acoes += '<button class="btn claro mini" data-isentar="' + cod + '">Isento</button>';
+        if (st === 'A confirmar' || st === 'Isento') acoes += '<button class="btn claro mini" data-reabrir="' + cod + '">Pôr em aberto</button>';
+        var datas = [];
+        if (m['Pagamento informado em']) datas.push('informado ' + dataCurta(m['Pagamento informado em']));
+        if (m['Confirmado em']) datas.push('confirmado ' + dataCurta(m['Confirmado em']));
+        if (m['Última cobrança em']) datas.push('cobrado ' + dataCurta(m['Última cobrança em']));
+        if (m['Último acesso em']) datas.push('acessou ' + dataCurta(m['Último acesso em'])
+          + (Number(m['Acessos']) > 1 ? ' (' + m['Acessos'] + 'x)' : '') + (m['Entrou por'] ? ' pelo ' + String(m['Entrou por']).toLowerCase() : ''));
+        else if (ABERTO(m)) datas.push('não acessou');
+        return '<tr><td class="cod">' + cod + '</td>'
+          + '<td><span class="badge ' + (CLS[st] || '') + '">' + esc(st) + '</span>'
+          + (datas.length ? '<div class="pess">' + esc(datas.join(' · ')) + '</div>' : '')
+          + (/^https:\/\//.test(m['Comprovante'] || '') ? '<div><a class="sig" href="' + esc(m['Comprovante']) + '" target="_blank" rel="noopener">ver comprovante</a></div>' : '') + '</td>'
+          + '<td>' + esc(m['Nome'])
+          + '<div class="pess">' + esc(m['Referência']) + '</div>'
+          + (m['Titular da conta do Pix'] || m['Banco do Pix'] ? '<div class="pess">Pix: ' + esc([m['Titular da conta do Pix'], m['Banco do Pix']].filter(Boolean).join(' · ')) + '</div>' : '')
+          + (m['Observação do tesoureiro'] ? '<div class="pess">Obs.: ' + esc(m['Observação do tesoureiro']) + '</div>' : '') + '</td>'
+          + '<td class="num">' + valor + '</td>'
+          + '<td>' + (w ? '<a class="wa-l" href="https://wa.me/' + w + '" target="_blank" rel="noopener">' + esc(m['WhatsApp']) + '</a>' : '') + '</td>'
+          + '<td class="acoes">' + acoes + '</td></tr>';
+      }).join('') + '</tbody></table>';
+  }
+
+  /* ---------- ações do Tesoureiro (exigem a senha no Apps Script) ---------- */
+  function acao(nome, itens, msgOk) {
+    return A.post({ acao: nome, chave: senha(), itens: itens }).then(function (j) {
+      if (!j.ok) throw new Error(j.erro || 'erro');
+      if (msgOk) toast(msgOk);
+      return carregar();
+    }).catch(function (e) { alert('Não foi possível gravar na planilha: ' + e.message); });
+  }
+  function registrarCobrado(cod) {
+    // registra a data da cobrança, sem recarregar a lista
+    A.post({ acao: 'cobrado', chave: senha(), itens: [{ codigo: cod }] }).catch(function () {});
+    var m = achar(cod); if (m) m['Última cobrança em'] = new Date().toISOString();
+  }
+  function achar(cod) { return DADOS.find(function (m) { return m['Código'] === cod; }); }
+
+  var toastT;
+  function toast(t) { var el = $('#toast'); el.textContent = t; el.classList.add('on'); clearTimeout(toastT); toastT = setTimeout(function () { el.classList.remove('on'); }, 2200); }
+  function copiar(t) {
+    (navigator.clipboard ? navigator.clipboard.writeText(t) : Promise.reject()).catch(function () {
+      var ta = document.createElement('textarea'); ta.value = t; document.body.appendChild(ta); ta.select();
+      try { document.execCommand('copy'); } catch (e) {} ta.remove();
+    }).then(function () { toast('Mensagem copiada'); });
+  }
+
+  $('#tabela').addEventListener('click', function (ev) {
+    var b = ev.target.closest('[data-cobrar],[data-copiar],[data-confirmar],[data-isentar],[data-reabrir]');
+    if (!b) return;
+    var d = b.dataset;
+    if (d.cobrar) { registrarCobrado(d.cobrar); return; } // o link abre o WhatsApp
+    if (d.copiar) { var m = achar(d.copiar); copiar(A.mensagem(m, linkPessoal(m['Código']))); registrarCobrado(d.copiar); return; }
+    if (d.confirmar) {
+      var mc = achar(d.confirmar);
+      var obs = prompt('Confirmar o pagamento de ' + mc['Nome'] + '?\nObservação (opcional), ex.: "conferido no extrato 12/12":', '');
+      if (obs === null) return;
+      acao('confirmar', [{ codigo: d.confirmar, obs: obs }], 'Pagamento confirmado');
+      return;
+    }
+    if (d.isentar) {
+      var mi = achar(d.isentar);
+      var oi = prompt('Marcar ' + mi['Nome'] + ' como ISENTO nesta cobrança?\nMotivo (opcional):', '');
+      if (oi === null) return;
+      acao('isentar', [{ codigo: d.isentar, obs: oi }], 'Marcado como isento');
+      return;
+    }
+    if (d.reabrir) {
+      var mr = achar(d.reabrir);
+      if (!confirm('Pôr ' + mr['Nome'] + ' de volta como Em aberto?')) return;
+      acao('reabrir', [{ codigo: d.reabrir }], 'Situação: Em aberto');
+    }
+  });
+
+  /* ---------- cobrar todos em aberto: lista em sequência ---------- */
+  function montarFila() {
+    FILA = filtrados(true).filter(ABERTO).map(function (m) { return { m: m, url: urlCobranca(m), feito: false }; });
+    var semWhats = FILA.filter(function (f) { return !f.url; }).length;
+    $('#filaInfo').textContent = FILA.length + ' em aberto' + (OF ? ' no ' + OF.sigla : '')
+      + (semWhats ? ' · ' + semWhats + ' sem WhatsApp (use Copiar)' : '');
+    $('#filaLista').innerHTML = FILA.map(function (f, i) {
+      return '<li data-i="' + i + '"><span class="nm">' + esc(f.m['Nome']) + '</span>'
+        + '<pre>' + esc(A.mensagem(f.m, linkPessoal(f.m['Código']))) + '</pre>'
+        + (f.url ? '<a class="btn wa mini" data-fila-abrir="' + i + '" href="' + esc(f.url) + '" target="_blank" rel="noopener">Abrir no WhatsApp</a> ' : '')
+        + '<button class="btn claro mini" data-fila-copiar="' + i + '">Copiar</button></li>';
+    }).join('') || '<li>Ninguém em aberto neste filtro.</li>';
+    $('#fila').hidden = false;
+    atualizarProximo();
+    $('#fila').scrollIntoView({ behavior: 'smooth' });
+  }
+  function marcar(i) {
+    FILA[i].feito = true;
+    var li = document.querySelector('#filaLista li[data-i="' + i + '"]'); if (li) li.classList.add('feito');
+    registrarCobrado(FILA[i].m['Código']);
+    atualizarProximo();
+  }
+  function proximo() { for (var i = 0; i < FILA.length; i++) if (!FILA[i].feito && FILA[i].url) return i; return -1; }
+  function atualizarProximo() {
+    var i = proximo(), a = $('#filaProximo');
+    if (i < 0) { a.textContent = FILA.length ? 'Todas enviadas' : 'Nada a enviar'; a.removeAttribute('href'); a.dataset.i = ''; return; }
+    a.href = FILA[i].url; a.dataset.i = i;
+    a.textContent = 'Abrir o próximo no WhatsApp (' + FILA[i].m['Nome'].split(' ')[0] + ')';
+  }
+  $('#filaProximo').addEventListener('click', function (ev) {
+    var i = this.dataset.i;
+    if (i === '' || i === undefined) { ev.preventDefault(); return; }
+    setTimeout(function () { marcar(Number(i)); }, 0);
+  });
+  $('#filaLista').addEventListener('click', function (ev) {
+    var b = ev.target.closest('[data-fila-abrir],[data-fila-copiar]');
+    if (!b) return;
+    if (b.dataset.filaAbrir !== undefined) { marcar(Number(b.dataset.filaAbrir)); return; }
+    var i = Number(b.dataset.filaCopiar);
+    copiar(A.mensagem(FILA[i].m, linkPessoal(FILA[i].m['Código'])));
+    marcar(i);
+  });
+  $('#filaFechar').addEventListener('click', function () { $('#fila').hidden = true; render(); });
+  $('#btnCobrarTodos').addEventListener('click', montarFila);
+
+  /* ---------- CSV ---------- */
+  function csv() {
+    var cols = ['Código','Oficina','Referência','Nome','WhatsApp','E-mail','Valor (R$)','Centavos de identificação','Valor do Pix (R$)','Status','Pix gerado em','Pagamento informado em','Confirmado em','Última cobrança em','Titular da conta do Pix','Banco do Pix','Comprovante','Observação do tesoureiro','Último acesso em','Acessos','Entrou por'];
+    var q = function (v) { return '"' + String(v == null ? '' : v).replace(/"/g, '""') + '"'; };
+    var linhas = [cols.concat(['Link pessoal']).map(q).join(';')].concat(filtrados(false).map(function (m) {
+      return cols.map(function (c) { return q(m[c]); }).concat([q(linkPessoal(m['Código']))]).join(';');
+    }));
+    var blob = new Blob(['﻿' + linhas.join('\r\n')], { type: 'text/csv;charset=utf-8' });
+    var a = document.createElement('a');
+    a.href = URL.createObjectURL(blob); a.download = 'anuidade-2027' + (OF ? '-' + OF.sigla : '') + '.csv';
+    document.body.appendChild(a); a.click(); a.remove();
+  }
+
+  $('#fLogin').addEventListener('submit', function (e) {
+    e.preventDefault();
+    try { sessionStorage.setItem(KEY, $('#senha').value); } catch (err) {}
+    $('#erroLogin').hidden = true;
+    carregar().catch(function (err) {
+      $('#login').hidden = false; $('#conteudo').hidden = true;
+      $('#erroLogin').textContent = /senha/.test(err.message) ? 'Senha incorreta.' : 'Não foi possível ler a planilha. Verifique a URL do Apps Script.';
+      $('#erroLogin').hidden = false;
+    });
+  });
+  $('#btnAtualizar').addEventListener('click', function () { carregar().catch(function () {}); });
+  $('#btnCsv').addEventListener('click', csv);
+
+  /* ---------- relatório para o grupo: quem pagou por nome, o resto só em números ---------- */
+  function relatorio() {
+    var todos = DADOS.filter(function (m) { return m['Código']; });
+    var conta = function (st) { return todos.filter(function (m) { return m['Status'] === st; }); };
+    var pagos = conta('Confirmado').map(function (m) { return String(m['Nome']).trim(); }).sort(function (a, b) { return a.localeCompare(b, 'pt-BR'); });
+    var informados = conta('Pagamento informado').length;
+    var abertos = todos.filter(ABERTO).length;
+    var isentos = conta('Isento').length;
+    var aconf = conta('A confirmar').length;
+    var hoje = new Date().toLocaleDateString('pt-BR');
+    var nome = OF ? OF.nome : '';
+    var linhas = ['*' + (A.C.referenciaPadrao || 'Anuidade 2027') + ' · ' + nome + '*', 'Situação em ' + hoje, '',
+      '*Pagos (' + pagos.length + ' de ' + todos.length + ')*'].concat(pagos.length ? pagos.map(function (n) { return '- ' + n; }) : ['- ninguém ainda']);
+    linhas.push('');
+    if (informados) linhas.push('Pagamento informado, aguardando conferência: ' + informados);
+    linhas.push('Em aberto: ' + abertos);
+    if (aconf) linhas.push('A confirmar: ' + aconf);
+    if (isentos) linhas.push('Isentos: ' + isentos);
+    linhas.push('', 'Quem ainda não pagou pode usar o link pessoal ou buscar o nome em ' + (A.C.urlPublica && !/^COLE_/.test(A.C.urlPublica) ? A.C.urlPublica : location.href.replace(/painel\.html.*$/, '')));
+    copiar(linhas.join(String.fromCharCode(10)));
+  }
+  $('#btnRelatorio').addEventListener('click', relatorio);
+  ['#fRef', '#fStatus'].forEach(function (s) { $(s).addEventListener('change', render); });
+  $('#fBusca').addEventListener('input', render);
+
+  if (A.MOCK) {
+    $('#dicaTeste').textContent = 'Modo de teste (planilha não conectada): senha fictícia "' + window.ANUIDADES_MOCK.senha + '".';
+    $('#dicaTeste').hidden = false;
+  }
+  if (senha()) carregar().catch(function () { $('#login').hidden = false; });
+})();
+</script>
+</body>
+</html>

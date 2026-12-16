@@ -1,0 +1,296 @@
+/* ============================================================
+   styles.css — IDENTIDADE VISUAL (molde do ágape, motor amdjornada26)
+   Marfim · cor da oficina (--navy-*) · dourado.
+   As cores --navy-* e --acento* são trocadas por oficina pelo
+   anuidades.js, a partir do bloco "cores" de anuidades-config.js.
+   Mobile-first · alvos de toque >= 44px · contraste AA
+   ============================================================ */
+
+:root {
+  /* pergaminho (fundo) */
+  --ivory: #fdfbf7;
+  --ivory-2: #f6f1e6;
+  --paper: #ffffff;
+
+  /* cor de peso (texto e blocos). Padrão neutro da tela de entrada;
+     cada oficina troca pelo bloco "cores" do config */
+  --navy-975: #161b26;
+  --navy-950: #222a3a;
+  --navy-900: #2f3a52;
+  --navy-800: #3b4864;
+  --ink: #2b1418;
+  --ink-soft: #4d3236;
+  --ink-faint: #6a5256;
+
+  /* dourados do brasão */
+  --gold: #c9a24b;
+  --gold-bright: #ead28a;
+  --gold-aged: #8a6828;
+  --gold-aged-2: #9a7b2e;
+  --gold-line: rgba(154, 123, 46, 0.42);
+  --gold-faint: rgba(154, 123, 46, 0.10);
+
+  /* creme sobre vinho (rodapé, fab, plaquinha) */
+  --cream: #f3edde;
+  --cream-dim: #c9c3b2;
+
+  /* âmbar da tarja de restrição */
+  --amber: #8a5c12;
+  --amber-bg: rgba(200, 146, 44, 0.13);
+
+  /* acentos da oficina (faixa sob o cabeçalho, destaque do título) */
+  --acento: #8a6828;
+  --acento-2: #8a6828;
+
+  /* tipografia */
+  --font-display: 'Cinzel', 'Times New Roman', serif;
+  --font-body: 'Source Serif 4', 'Source Serif Pro', Georgia, serif;
+
+  --radius: 10px;
+  --shadow-card: 0 4px 6px rgba(61, 10, 16, 0.05), 0 1px 3px rgba(61, 10, 16, 0.08);
+  --shadow-lift: 0 10px 22px rgba(61, 10, 16, 0.10), 0 2px 6px rgba(61, 10, 16, 0.08);
+  --maxw: 44rem;
+}
+
+*, *::before, *::after { box-sizing: border-box; }
+
+html { scroll-behavior: smooth; }
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  *, *::before, *::after { animation: none !important; transition: none !important; }
+}
+
+body {
+  margin: 0;
+  background: var(--ivory);
+  /* apenas um leve calor dourado no topo, sem textura repetida */
+  background-image:
+    radial-gradient(60rem 30rem at 50% -8rem, rgba(201, 162, 75, 0.09), transparent 60%);
+  background-repeat: no-repeat;
+  color: var(--ink);
+  font-family: var(--font-body);
+  font-size: 1.0625rem;
+  line-height: 1.55;
+  overflow-x: hidden;
+  -webkit-font-smoothing: antialiased;
+}
+
+a { color: var(--gold-aged); }
+button { font-family: inherit; }
+svg { display: block; }
+
+/* filetes decorativos reutilizáveis */
+.hairline {
+  height: 1px; border: 0;
+  background: linear-gradient(90deg, transparent, var(--gold-line), transparent);
+  margin: 0;
+}
+
+/* ============================================================
+   CABEÇALHO — brasão centralizado, título e plaqueta de datas
+   ============================================================ */
+.masthead {
+  position: relative;
+  padding: 0.4rem 1rem 0.35rem;
+  overflow: hidden;
+  text-align: center;
+}
+/* hexagrama com flechas cruzadas, arco e estrelas em linha dourada — bem sutil,
+   atrás do brasão/título, sem repetir e sem atrapalhar a leitura */
+/* cabeçalho horizontal: brasão à esquerda, bloco de títulos à direita,
+   conjunto alinhado ao centro vertical e centralizado na página */
+.masthead-row {
+  max-width: var(--maxw); margin: 0 auto;
+  display: flex; flex-direction: row; align-items: center; justify-content: center;
+  gap: clamp(0.3rem, 1.5vw, 0.7rem);
+}
+.medallion-wrap { flex: none; }
+.medallion {
+  --medal-w: clamp(144px, 38vw, 226px);
+  width: var(--medal-w); height: auto;
+  /* remove o quadrado branco do PNG: o branco funde no marfim do fundo */
+  mix-blend-mode: multiply;
+  /* a arte do PNG tem ~15–18% de respiro transparente em volta da moeda;
+     margens negativas proporcionais compensam esse vazio embutido sem
+     reduzir a moeda visível (o cabeçalho fica justo, sem buraco) */
+  margin: calc(var(--medal-w) * -0.10) calc(var(--medal-w) * -0.13);
+}
+.masthead-titles { min-width: 0; text-align: center; }
+
+/* linha da ordem em versalete dourado, entre filetes finos
+   (gesto de assinatura do conceito), logo acima do título */
+.masthead-sigla {
+  display: flex; align-items: center; justify-content: center;
+  gap: 0.65rem;
+  margin: 0 0 0.4rem;
+}
+.masthead-sigla::before, .masthead-sigla::after {
+  content: ''; flex: 1; max-width: 3.6rem; height: 1px;
+}
+.masthead-sigla::before { background: linear-gradient(90deg, transparent, var(--gold-line)); }
+.masthead-sigla::after { background: linear-gradient(270deg, transparent, var(--gold-line)); }
+.masthead-sigla span {
+  white-space: nowrap;
+  font-family: var(--font-display); font-weight: 600;
+  font-size: clamp(0.6rem, 2.4vw, 0.72rem);
+  letter-spacing: 0.28em; text-indent: 0.28em;
+  text-transform: uppercase;
+  color: var(--gold-aged);
+}
+
+@media (max-width: 599px) {
+  .medallion { --medal-w: clamp(115px, 31vw, 156px); }
+}
+
+.masthead h1 {
+  margin: 0 0 0.5rem;
+  font-family: var(--font-display); font-weight: 700;
+  font-size: clamp(1.25rem, 5vw, 1.8rem);
+  letter-spacing: 0.06em; line-height: 1.12;
+  color: var(--navy-900);
+  text-wrap: balance;
+}
+/* última palavra do título ("Oficial") no dourado envelhecido do conceito
+   (--ouro-tinta do conceito = #8a6828 = --gold-aged; AA sobre marfim) */
+.masthead h1 .title-accent { color: var(--gold-aged); }
+
+/* plaqueta de datas — placa marinho do crachá, com filetes-flourish
+   e pontas em losango dourado nas laterais */
+.date-plaque-row {
+  display: flex; align-items: center; justify-content: center;
+  gap: 0.75rem;
+}
+.date-plaque-row::before, .date-plaque-row::after {
+  content: ''; flex: none;
+  width: clamp(1.4rem, 7vw, 2.8rem); height: 1px;
+}
+.date-plaque-row::before {
+  background: linear-gradient(90deg, transparent, var(--gold-line));
+}
+.date-plaque-row::after {
+  background: linear-gradient(270deg, transparent, var(--gold-line));
+}
+.date-plaque {
+  display: inline-block; position: relative;
+  padding: 0.42rem 1.35rem 0.46rem;
+  background: linear-gradient(180deg, var(--navy-800), var(--navy-950));
+  border: 1px solid rgba(201, 162, 75, 0.7);
+  /* filete dourado interno (moldura dupla, como na placa do crachá) */
+  box-shadow:
+    inset 0 0 0 2.5px var(--navy-900),
+    inset 0 0 0 3.5px rgba(233, 205, 133, 0.45),
+    0 3px 10px rgba(42, 6, 11, 0.22);
+  font-family: var(--font-display); font-weight: 600;
+  font-size: clamp(0.78rem, 3.1vw, 0.98rem); letter-spacing: 0.14em;
+  color: var(--gold-bright);
+}
+/* pontas em losango dourado */
+.date-plaque::before, .date-plaque::after {
+  content: ''; position: absolute; top: 50%; width: 8px; height: 8px;
+  background: var(--gold); border: 1px solid rgba(42, 6, 11, 0.35);
+  transform: translateY(-50%) rotate(45deg);
+}
+.date-plaque::before { left: -4.5px; }
+.date-plaque::after { right: -4.5px; }
+
+/* linha de lugar sob a plaqueta — versalete dourado discreto */
+.masthead-place {
+  margin: 0.55rem 0 0;
+  font-family: var(--font-display); font-weight: 600;
+  font-size: clamp(0.58rem, 2.3vw, 0.7rem);
+  letter-spacing: 0.24em; text-indent: 0.24em; text-transform: uppercase;
+  color: var(--gold-aged); opacity: 0.9;
+}
+.medallion { filter: drop-shadow(0 6px 14px rgba(61, 10, 16, 0.22)); }
+
+/* telas muito estreitas: empilha o cabeçalho (padrão é lado a lado) */
+@media (max-width: 349px) {
+  .masthead-row { flex-direction: column; gap: 0.5rem; }
+  .masthead-titles { text-align: center; }
+  .date-plaque-row { justify-content: center; }
+}
+
+/* ============================================================
+   CONTEÚDO
+   ============================================================ */
+main {
+  position: relative;
+  max-width: var(--maxw);
+  margin: 0 auto;
+  padding: 0 1rem 6.5rem;
+}
+
+/* ============================================================
+   RODAPÉ — bloco na cor da oficina
+   ============================================================ */
+footer {
+  position: relative;
+  margin-top: 2rem;
+  border-top: 2px solid var(--gold);
+  background: linear-gradient(180deg, var(--navy-900), var(--navy-975));
+  color: var(--cream);
+  text-align: center;
+  padding: 0 1rem 2rem;
+}
+
+.footer-motto { margin-top: 0.4rem; }
+.footer-motto span {
+  display: block;
+}
+.footer-motto span:first-child {
+  font-family: var(--font-display); font-weight: 600;
+  font-size: 0.78rem; letter-spacing: 0.3em; text-transform: uppercase;
+  color: var(--gold);
+}
+.footer-motto span:last-child {
+  margin-top: 0.2rem;
+  font-size: 0.92rem; font-style: italic; font-weight: 500; color: var(--cream-dim);
+}
+/* assinatura da marca — versalete dourado, discreta, abaixo do lema */
+.brand-signature { margin: 1.15rem 0 0; }
+.brand-signature a {
+  display: inline-flex; flex-wrap: wrap; align-items: baseline; justify-content: center;
+  gap: 0 0.5rem;
+  padding: 0.2rem 0.4rem; /* área de toque/foco confortável */
+  text-decoration: none;
+  font-family: var(--font-display); font-weight: 600;
+  font-size: 0.62rem; letter-spacing: 0.22em;
+  text-transform: uppercase;
+  color: rgba(201, 162, 75, 0.85);
+  transition: color 0.2s;
+}
+.brand-signature .brand-name { letter-spacing: 0.3em; color: var(--gold); }
+.brand-signature .brand-dot { color: rgba(201, 162, 75, 0.55); }
+.brand-signature a:hover,
+.brand-signature a:hover .brand-name { color: var(--gold-bright); }
+.footer-note { margin: 1.2rem 0 0; font-size: 0.82rem; color: #a8a493; }
+
+/* ============================================================
+   TOAST
+   ============================================================ */
+.toast {
+  position: fixed; left: 50%; bottom: 5.4rem; z-index: 70;
+  transform: translate(-50%, 1rem);
+  background: var(--navy-800); color: var(--cream);
+  border: 1px solid rgba(201, 162, 75, 0.5); border-radius: 999px;
+  padding: 0.55rem 1.2rem; font-size: 0.95rem;
+  opacity: 0; pointer-events: none;
+  transition: opacity 0.25s, transform 0.25s;
+  box-shadow: 0 10px 24px rgba(42, 6, 11, 0.28);
+  max-width: min(90vw, 26rem); text-align: center;
+}
+.toast.is-visible { opacity: 1; transform: translate(-50%, 0); }
+
+/* ============================================================
+   FOCO VISÍVEL (acessibilidade)
+   ============================================================ */
+a:focus-visible, button:focus-visible {
+  outline: 2px solid var(--navy-800);
+  outline-offset: 2px;
+  border-radius: 4px;
+}
+
+@media (min-width: 720px) {
+  .masthead { padding: 0.6rem 1rem 0.5rem; }
+  .masthead-row { gap: 0.9rem; }
+}

@@ -1,0 +1,247 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Anuidade 2027 · Tabernáculo Dom Aquino Corrêa nº 306</title>
+  <meta name="description" content="Pagamento da anuidade 2027 do Tabernáculo Dom Aquino Corrêa nº 306 por Pix, com link pessoal enviado pelo Tesoureiro.">
+  <meta name="robots" content="noindex, nofollow">
+  <meta name="theme-color" content="#C11232">
+
+  <!-- PWA -->
+  <link rel="manifest" href="manifest.json">
+  <link rel="icon" type="image/png" sizes="192x192" href="assets/icone-192.png">
+  <link rel="icon" type="image/png" sizes="48x48" href="assets/icone-48.png">
+  <link rel="apple-touch-icon" href="assets/icone-apple.png">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,500;0,8..60,600;1,8..60,500&display=swap" rel="stylesheet">
+
+  <link rel="stylesheet" href="styles.css">
+  <link rel="stylesheet" href="anuidades.css">
+
+  <!-- preview ao compartilhar o link (sem dado pessoal) -->
+  <meta property="og:title" content="Anuidade 2027 · pagamento por Pix">
+  <meta property="og:description" content="Tabernáculo Dom Aquino Corrêa nº 306 · Sorriso/MT">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://t306.vvv.app.br/anuidade/">
+  <meta property="og:image" content="https://viaveritasvita.github.io/t306anuidade27/assets/icone-512.png">
+  <meta name="twitter:card" content="summary">
+</head>
+<body class="pg-refeicoes pg-anuidades">
+
+  <!-- ============ CABEÇALHO ============ -->
+  <header class="masthead">
+    <div class="masthead-row">
+      <div class="medallion-wrap" id="mhBrasoes">
+        <img class="medallion" src="assets/brasao-t306.png" width="240" height="240" alt="Brasão do Tabernáculo Dom Aquino Corrêa nº 306">
+      </div>
+      <div class="masthead-titles">
+        <div class="masthead-sigla"><span id="mhOrdem">H.R.A.K.T.P. · Sorriso/MT</span></div>
+        <h1 id="mhTitulo">Anuidade <span class="title-accent">2027</span></h1>
+        <div class="date-plaque-row">
+          <div class="date-plaque" id="mhPlaca">Pagamento por Pix</div>
+        </div>
+        <p class="masthead-place" id="mhOficina">Tabernáculo Dom Aquino Corrêa nº 306</p>
+      </div>
+    </div>
+  </header>
+
+  <hr class="hairline an-faixa" aria-hidden="true">
+
+  <!-- aparece enquanto o Pix da oficina não estiver completo no config -->
+  <div class="rf-demo" id="rfDemo" hidden></div>
+
+  <main id="app">
+
+    <!-- ============ ENTRADA: pede o código ============ -->
+    <section id="anEntrada" hidden>
+      <p class="rf-lead">Digite o seu <strong>nome</strong> e escolha o seu na lista.</p>
+      <form class="rf-card" id="anFormNome" novalidate autocomplete="off">
+        <label class="rf-field">
+          <span>Seu nome</span>
+          <input type="text" id="fNome" name="nome" autocomplete="off" spellcheck="false" maxlength="60"
+                 placeholder="Ex.: Rogério" required>
+        </label>
+        <div class="an-opcoes" id="anOpcoes" role="listbox" aria-label="Nomes encontrados" hidden></div>
+        <p class="rf-muted rf-small an-busca-info" id="anBuscaInfo" hidden></p>
+      </form>
+      <p class="rf-error" id="anErroNome" role="alert" hidden></p>
+      <details class="an-tenho-codigo" id="anTenhoCodigo">
+        <summary>Tenho o código da mensagem do Tesoureiro</summary>
+      <form class="rf-card" id="anFormCodigo" novalidate>
+        <label class="rf-field">
+          <span>Código pessoal</span>
+          <input type="text" id="fCodigo" name="codigo" autocomplete="off" autocapitalize="characters" spellcheck="false"
+                 maxlength="8" inputmode="text" placeholder="Ex.: AB3CD7" class="an-codigo-input" required>
+        </label>
+        <p class="rf-error" id="anErroCodigo" role="alert" hidden></p>
+        <button type="submit" class="rf-btn rf-btn-primary rf-btn-block" id="btnEntrar">Ver a minha cobrança</button>
+      </form>
+      </details>
+      <p class="rf-muted rf-small rf-center an-nota">Não achou o seu nome? Fale com o Tesoureiro da sua oficina.</p>
+    </section>
+
+    <p class="rf-center rf-muted" id="anCarregando" hidden>Carregando a sua cobrança…</p>
+
+    <!-- ============ COBRANÇA DO MEMBRO ============ -->
+    <section id="anCobranca" hidden>
+      <div class="rf-card an-resumo">
+        <p class="an-saudacao" id="anSaudacao"></p>
+        <div class="an-linha">
+          <div>
+            <span class="rf-muted" id="anReferencia"></span>
+            <strong class="an-valor" id="anValor"></strong>
+          </div>
+          <span class="rf-badge" id="anStatus"></span>
+        </div>
+        <p class="an-prazo" id="anPrazo"></p>
+        <p class="rf-muted rf-small" id="anTexto"></p>
+      </div>
+
+      <!-- valor em reais ainda não definido -->
+      <div class="rf-card an-aviso" id="anSemValor" hidden>
+        <h2>Valor em reais a confirmar pelo Tesoureiro</h2>
+        <p>O Pix desta cobrança será liberado assim que o Tesoureiro informar o valor em reais. Volte por este mesmo link.</p>
+      </div>
+
+      <!-- situação a confirmar -->
+      <div class="rf-card an-aviso" id="anAConfirmar" hidden>
+        <h2>Situação a confirmar</h2>
+        <p>A sua situação nesta cobrança ainda será confirmada pelo Tesoureiro. Antes de pagar, fale com ele.</p>
+      </div>
+
+      <!-- isento -->
+      <div class="rf-card rf-done" id="anIsento" hidden>
+        <div class="rf-done-mark" aria-hidden="true">✓</div>
+        <h2>Isento</h2>
+        <p>Não há valor a pagar nesta cobrança.</p>
+      </div>
+
+      <!-- confirmado -->
+      <div class="rf-card rf-done" id="anConfirmado" hidden>
+        <div class="rf-done-mark" aria-hidden="true">✓</div>
+        <h2>Pagamento confirmado</h2>
+        <p>O Tesoureiro já conferiu o seu pagamento. Obrigado.</p>
+      </div>
+
+      <!-- de qual conta sai o Pix (opcional) + gerar -->
+      <form id="rfForm" novalidate hidden>
+        <div class="rf-card rf-payer">
+          <p class="rf-payer-title">De qual conta vai sair o Pix? <em>(opcional)</em></p>
+          <p class="rf-muted rf-small">O extrato mostra o nome do titular da conta. Isso ajuda o Tesoureiro a achar o seu pagamento.</p>
+          <div class="rf-payer-opts" role="radiogroup" aria-label="Titular da conta">
+            <label class="rf-me is-on"><input type="radio" name="pagador" value="eu" checked><span class="rf-check rf-radio" aria-hidden="true"></span><span>Conta no meu nome</span></label>
+            <label class="rf-me"><input type="radio" name="pagador" value="outro"><span class="rf-check rf-radio" aria-hidden="true"></span><span>Conta de outra pessoa</span></label>
+          </div>
+          <label class="rf-field" id="fPagadorBox" hidden>
+            <span>Nome do titular da conta</span>
+            <input type="text" id="fPagador" autocomplete="off" placeholder="Ex.: Maria da Silva (esposa) ou nome da empresa">
+          </label>
+          <label class="rf-field">
+            <span>Banco <em>(opcional)</em></span>
+            <input type="text" id="fBanco" list="bancos" autocomplete="off" placeholder="Ex.: Itaú, Nubank, Banco do Brasil">
+          </label>
+          <datalist id="bancos">
+            <option value="Banco do Brasil"><option value="Bradesco"><option value="Itaú"><option value="Santander">
+            <option value="Caixa"><option value="Nubank"><option value="Inter"><option value="C6 Bank">
+            <option value="Sicoob"><option value="Sicredi"><option value="BTG Pactual"><option value="PicPay">
+            <option value="Mercado Pago"><option value="PagBank"><option value="Banrisul">
+          </datalist>
+        </div>
+        <p class="rf-muted rf-small rf-cents-note">Ao gerar o Pix, somamos alguns centavos (no máximo R$ 0,99) só para reconhecer o seu pagamento no extrato.</p>
+        <p class="rf-error" id="rfErro" role="alert" hidden></p>
+        <button type="submit" class="rf-btn rf-btn-primary rf-btn-block" id="btnGerar">Gerar Pix</button>
+      </form>
+
+      <div class="rf-pay-actions an-duvida">
+        <a class="rf-btn rf-btn-whats rf-btn-block" data-whats="duvida" href="#" target="_blank" rel="noopener" hidden>Falar com o Tesoureiro no WhatsApp</a>
+      </div>
+    </section>
+
+    <!-- ============ PAGAMENTO ============ -->
+    <section id="rfPagamento" hidden>
+      <div class="rf-card rf-pay">
+        <p class="rf-pay-label">Código</p>
+        <p class="rf-pay-code" id="payCodigo"></p>
+        <p class="rf-pay-total" id="payTotal"></p>
+        <p class="rf-pay-cents" id="payCentavos" hidden></p>
+        <p class="rf-pay-who" id="payQuem"></p>
+
+        <div class="rf-qr" id="payQr" aria-label="QR Code Pix"></div>
+        <p class="rf-muted rf-center">Abra o app do seu banco, entre em <strong>Pix</strong> e escolha <strong>Ler QR Code</strong>.<br>O valor já vem preenchido.</p>
+
+        <button type="button" class="rf-btn rf-btn-gold rf-btn-block" id="btnCopiaCola">Copiar Pix copia e cola</button>
+
+        <div class="rf-paydata">
+          <h3>Ou transfira pela chave Pix</h3>
+          <dl>
+            <dt>Chave</dt><dd><span id="payChave"></span> <button type="button" class="rf-copy" id="btnCopiaChave">copiar</button></dd>
+            <dt>Favorecido</dt><dd id="payFavorecido"></dd>
+            <dt id="payBancoLbl">Banco</dt><dd id="payBanco"></dd>
+            <dt>Valor</dt><dd id="payValor"></dd>
+            <dt>Mensagem</dt><dd>Escreva o código <strong id="payCodigo2"></strong></dd>
+          </dl>
+        </div>
+
+        <div class="rf-pay-actions">
+          <label class="rf-upload" hidden>
+            <input type="file" accept="image/*,application/pdf">
+            <span class="rf-btn rf-btn-gold rf-btn-block">Enviar o comprovante</span>
+            <span class="rf-upload-msg rf-muted rf-small"></span>
+          </label>
+          <button type="button" class="rf-btn rf-btn-primary rf-btn-block" id="btnPaguei">Já fiz o Pix</button>
+          <a class="rf-btn rf-btn-whats rf-btn-block" data-whats="comprovante" href="#" target="_blank" rel="noopener" hidden>Mandar o comprovante no WhatsApp</a>
+          <button type="button" class="rf-btn rf-btn-ghost rf-btn-block" id="btnVoltar">Voltar</button>
+        </div>
+        <p class="rf-muted rf-center rf-small">Guarde o comprovante. Os pagamentos são conferidos no extrato pelo valor e pelo código.</p>
+      </div>
+    </section>
+
+    <!-- ============ PAGAMENTO INFORMADO ============ -->
+    <section id="rfFeito" hidden>
+      <div class="rf-card rf-done">
+        <div class="rf-done-mark" aria-hidden="true">✓</div>
+        <h2>Pagamento informado</h2>
+        <p>Obrigado, <strong id="doneNome"></strong>. O seu pagamento (código <strong id="doneCodigo"></strong>) foi registrado e será confirmado pelo Tesoureiro assim que o Pix aparecer no extrato.</p>
+        <p class="rf-done-total" id="doneTotal"></p>
+        <div class="rf-pay-actions">
+          <label class="rf-upload" hidden>
+            <input type="file" accept="image/*,application/pdf">
+            <span class="rf-btn rf-btn-gold rf-btn-block">Enviar o comprovante</span>
+            <span class="rf-upload-msg rf-muted rf-small"></span>
+          </label>
+          <a class="rf-btn rf-btn-whats rf-btn-block" data-whats="comprovante" href="#" target="_blank" rel="noopener" hidden>Mandar o comprovante no WhatsApp</a>
+          <button type="button" class="rf-btn rf-btn-ghost rf-btn-block" id="btnVerPix">Ver o Pix de novo</button>
+        </div>
+      </div>
+    </section>
+
+    <button type="button" class="rf-back an-trocar" id="btnTrocar" hidden>Usar outro código</button>
+  </main>
+
+  <footer>
+    <p class="footer-motto">
+      <span id="ftOficina">Tabernáculo Dom Aquino Corrêa nº 306</span>
+      <span id="ftOrdem">H.R.A.K.T.P. · Sorriso/MT</span>
+    </p>
+    <p class="footer-note" id="rfFootNote">Pagamentos registrados para conferência do Tesoureiro</p>
+    <p class="brand-signature">
+      <a href="https://viaveritasvita.github.io/" target="_blank" rel="noopener"><span class="brand-name">ViaVeritasVita</span><span class="brand-dot" aria-hidden="true">·</span><span>conheça nossa estrutura de apoio à Maçonaria</span></a>
+    </p>
+  </footer>
+
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+
+  <noscript>
+    <p style="text-align:center;padding:1rem">Esta página precisa de JavaScript.</p>
+  </noscript>
+
+  <script src="anuidades-config.js"></script>
+  <script src="mock.js"></script>
+  <script src="comum.js"></script>
+  <script src="assets/qrcode.min.js"></script>
+  <script src="anuidades.js"></script>
+</body>
+</html>
