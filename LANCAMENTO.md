@@ -55,4 +55,4 @@ Painel, senha, "Cobrar todos em aberto", depois "Abrir o próximo no WhatsApp" u
 - Valor: £ 30 = R$ 235, fixo no gerador da carga (o controle traz o valor em libras). Composição: £ 23 do Grand College = R$ 181 (câmbio a R$ 7,85 com IOF e taxas da remessa, arredondado para cima) e £ 7 do Tabernáculo = R$ 54.
 - Pix: chave aleatória da M. R. X. Soluções em Websites Ltda (PicPay), empresa do Tesoureiro Marcos Rogério Cabral; o site avisa do favorecido.
 - Senha do painel: só em `_tmp\anuidades27_planilhas\SENHAS_PAINEL.txt` e no script.
-- Falta: WhatsApp do Tesoureiro no config (sem ele, o botão de mandar comprovante não aparece).
+- WhatsApp do Tesoureiro no config em 17/12/2026, com OK do Rogério (número do contato no WhatsApp); botão de comprovante ativo.
