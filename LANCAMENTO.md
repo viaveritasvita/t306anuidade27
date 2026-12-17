@@ -45,3 +45,14 @@ Painel, senha, "Cobrar todos em aberto", depois "Abrir o próximo no WhatsApp" u
 - Cada entrada grava na planilha: Último acesso em, Acessos, Entrou por (Nome ou Link). No painel aparece "acessou dd/mm pelo nome" ou "não acessou".
 - Painel: botão "Relatório para o grupo" copia a lista de quem pagou, por nome, e o resto em números.
 - Planilha já existente: rodar Anuidades > Configurar abas de novo para criar as 3 colunas novas.
+
+## No ar (17/12/2026)
+
+- Publicado com OK do Rogério (16/12/2026): `https://t306.vvv.app.br/anuidade/` e `https://t306.viaveritasvita.org/anuidade/` (GitHub Pages do repositório viaveritasvita `t306anuidade27`, servido pelo proxy `SITE_EXTERNO` do portal VVV, Worker versão fa0f6d98).
+- Planilha no Google do Rogério: https://docs.google.com/spreadsheets/d/11cmfW-LgqrxxAPl3NoSJa1d36yb3CbHI2TG2q1552HY/edit
+- Apps Script: https://script.google.com/d/1NpxNKhaUujxX4kjBDW6wCmaOQnfFUGwiE0y43oYNktuiHVGNFwjAxu2U/edit (projeto local em `_tmp\anuidades27_planilhas\t306`, enviado com `clasp push -f`). Implantação `AKfycbwDoW0RIl1ImlPDIGwGa2bHW44T6zUULtkxZQnrlKg-uxiN4YuzrGtHU6pyUaF6K4w3og`, versão 1. Mudou o Code.gs: `clasp push -f` e nova versão na mesma implantação.
+- Carga pelo `instalar`, rodado pelo Rogério em 17/12/2026: 25 Irmãos, 21 em aberto e 4 a confirmar. O Carga.gs saiu do script e foi para `_lixeira\anuidades27_carga_gs`.
+- Valor: £ 30 = R$ 235, fixo no gerador da carga (o controle traz o valor em libras). Composição: £ 23 do Grand College = R$ 181 (câmbio a R$ 7,85 com IOF e taxas da remessa, arredondado para cima) e £ 7 do Tabernáculo = R$ 54.
+- Pix: chave aleatória da M. R. X. Soluções em Websites Ltda (PicPay), empresa do Tesoureiro Marcos Rogério Cabral; o site avisa do favorecido.
+- Senha do painel: só em `_tmp\anuidades27_planilhas\SENHAS_PAINEL.txt` e no script.
+- Falta: WhatsApp do Tesoureiro no config (sem ele, o botão de mandar comprovante não aparece).
