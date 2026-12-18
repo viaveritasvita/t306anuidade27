@@ -60,7 +60,8 @@ const ANUIDADES_CONFIG = {
         'Anuidade 2027': {
           valorBRL: 235,                  // £ 30 a R$ 7,85 (cotação, IOF e taxas; Rogério, 13/12/2026):
                                           // £ 23 do Grand College = R$ 181,00 e £ 7 do Tabernáculo = R$ 54,00
-          valorExibido: '£ 30,00',        // como o valor aparece na página
+          valorExibido: '£ 30,00',        // como o valor aparece na mensagem
+          valorHTML: '£ 23,00 <small class="an-valor-parte">(Annual Dues)</small> + £ 7,00 <small class="an-valor-parte">(anuidade TDAC306)</small> = R$ 235,00 por Pix', // como aparece na página
           prazo: '2026-12-31',            // AAAA-MM-DD; vencido, mostra "em atraso desde"
           texto: 'Anuidade 2027 de £ 30,00, paga em reais por Pix ao Tesoureiro: £ 23,00 do Grand College (R$ 181,00, já com câmbio, IOF e taxas da remessa) e £ 7,00 do Tabernáculo (R$ 54,00). O favorecido do Pix aparece como M. R. X. Soluções em Websites Ltda, empresa do Tesoureiro.',
         },

@@ -225,7 +225,8 @@
     const ref = m.referencia || C.referenciaPadrao;
     $('#anSaudacao').textContent = `Prezado ${of.tratamento} ${m.primeiroNome},`;
     $('#anReferencia').textContent = ref;
-    $('#anValor').textContent = cob ? A.valorTexto(m.oficina, ref, m.valor).replace(/, valor em reais a confirmar pelo Tesoureiro$/, '') : '';
+    if (cob && cob.valorHTML && !(Number(m.valor) > 0 && Number(m.valor) !== Number(cob.valorBRL))) $('#anValor').innerHTML = cob.valorHTML; // composição fixa do config
+    else $('#anValor').textContent = cob ? A.valorTexto(m.oficina, ref, m.valor).replace(/, valor em reais a confirmar pelo Tesoureiro$/, '') : '';
     const st = m.status;
     const badge = $('#anStatus');
     badge.textContent = rotuloStatus(st);
