@@ -181,6 +181,7 @@ td.acoes .btn{margin:0 4px 4px 0}
     return A.get({ acao: 'listar', chave: senha() }).then(function (j) {
       if (!j.ok) throw new Error(j.erro || 'erro');
       DADOS = j.membros || [];
+      DADOS.sort(function (a, b) { return String(a['Nome']).localeCompare(String(b['Nome']), 'pt-BR') || String(a['Referência']).localeCompare(String(b['Referência']), 'pt-BR'); });
       $('#upd').textContent = new Date().toLocaleString('pt-BR') + (j.usuario ? ' · você entrou como ' + j.usuario : '');
       $('#login').hidden = true; $('#conteudo').hidden = false;
       $('#avisoTeste').hidden = !A.MOCK;
