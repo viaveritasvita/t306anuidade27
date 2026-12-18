@@ -14,6 +14,7 @@
   const A = window.ANU;
   const LS = {
     codigo: A.prefixo + '.codigo',  // último código usado neste aparelho
+    nome: A.prefixo + '.nome',      // primeiro nome desse código, para o "Continuar como"
     fila: A.prefixo + '.fila',      // envios que falharam (sem internet) e serão reenviados
   };
 
@@ -207,6 +208,7 @@
     }
     lsSet(LS.codigo, codigo);
     const m = json.membro;
+    lsSet(LS.nome, m.primeiroNome || '');
     state.membro = m;
     state.of = A.oficina(m.oficina);
     state.cob = A.cobranca(m.oficina, m.referencia);
@@ -517,8 +519,17 @@
     const salvo = lsGet(LS.codigo, '');
     if (A.CODIGO.test(daUrl)) carregarMembro(daUrl);
     else if (daUrl) mostrarEntrada('Código não encontrado. Confira o código na mensagem do Tesoureiro.');
-    else if (A.CODIGO.test(salvo)) irParaCodigo(salvo);
-    else mostrarEntrada();
+    else {
+      /* endereço geral: sempre a busca por nome; quem já entrou neste aparelho ganha um atalho */
+      mostrarEntrada();
+      const nomeSalvo = lsGet(LS.nome, '');
+      if (A.CODIGO.test(salvo)) {
+        const a = $('#lnkContinuar');
+        a.textContent = nomeSalvo ? 'Continuar como ' + nomeSalvo : 'Continuar com o último código usado';
+        a.addEventListener('click', (ev) => { ev.preventDefault(); irParaCodigo(salvo); });
+        $('#anContinuar').hidden = false;
+      }
+    }
 
     esvaziarFila();
     window.addEventListener('online', esvaziarFila);
