@@ -412,5 +412,5 @@ body:not([data-oficina]) .masthead h1 .title-accent { color: var(--gold-aged); }
 .an-tenho-codigo summary { cursor: pointer; text-align: center; color: var(--navy-900); font-size: .92rem; }
 .an-tenho-codigo[open] summary { margin-bottom: 10px; }
 
-.an-valor-parte { font-size: 0.62em; font-weight: 400; opacity: 0.8; }
+.an-valor-parte { font-family: var(--font-body); font-size: 0.55em; font-weight: 400; font-variant: normal; text-transform: none; letter-spacing: 0; color: #1a1a1a; }
 .an-nw { white-space: nowrap; }
