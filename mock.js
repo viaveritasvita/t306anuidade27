@@ -73,7 +73,7 @@
   function get(q) {
     const rows = carregar();
     if (q.acao === 'membro') {
-      const r = achar(rows, q.c);
+      const r = achar(rows, q.cod || q.c);
       if (!r) return espera({ ok: false });
       r['Último acesso em'] = agora(); r['Acessos'] = (Number(r['Acessos']) || 0) + 1;
       r['Entrou por'] = q.via === 'nome' ? 'Nome' : 'Link';

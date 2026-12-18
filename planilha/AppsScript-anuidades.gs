@@ -6,7 +6,7 @@
    mesmos centavos de identificação, mesmo comprovante no Drive).
 
    Página (sem senha):
-   - GET  ?acao=membro&c=CODIGO   → primeiro nome, oficina, cobrança,
+   - GET  ?acao=membro&cod=CODIGO  → primeiro nome, oficina, cobrança,
                                      valor e situação. Nada mais. Registra o acesso.
    - GET  ?acao=buscar&q=NOME      → até 8 opções: nome completo e código pessoal.
                                      O irmão escolhe o seu e entra (Rogério, 13/12/2026:
@@ -228,7 +228,7 @@ function importarMembros() {
 }
 
 /* ---------------- entrada pela página e pelo painel ---------------- */
-function doPost(e) {
+function doPost_(e) {
   const lock = LockService.getScriptLock();
   lock.waitLock(20000);
   try {
@@ -318,13 +318,13 @@ function doPost(e) {
 }
 
 /* ---------------- consultas ---------------- */
-function doGet(e) {
+function doGet_(e) {
   const q = e.parameter || {};
   const sh = SpreadsheetApp.getActiveSpreadsheet().getSheetByName(ABA);
 
   /* Só o mínimo para a página: nunca telefone, e-mail ou nome completo. */
   if (q.acao === 'membro') {
-    const c = String(q.c || '').toUpperCase();
+    const c = String(q.cod || q.c || '').toUpperCase(); // 'c' é reservado pelo Google no /exec; o site manda 'cod'
     if (!CODIGO.test(c)) return json_({ ok: false });
     const linha = acharLinha_(sh, c);
     if (!linha) return json_({ ok: false });
@@ -472,4 +472,12 @@ function casa_(nome, partes) {
 }
 function json_(obj) {
   return ContentService.createTextOutput(JSON.stringify(obj)).setMimeType(ContentService.MimeType.JSON);
+}
+
+/* Erro inesperado volta como JSON (sem isso o Google mostra uma página de erro e o site só diz "não foi possível"). */
+function doGet(e) {
+  try { return doGet_(e); } catch (err) { console.error(err); return json_({ ok: false, erro: 'falha: ' + (err && err.message || err) }); }
+}
+function doPost(e) {
+  try { return doPost_(e); } catch (err) { console.error(err); return json_({ ok: false, erro: 'falha: ' + (err && err.message || err) }); }
 }

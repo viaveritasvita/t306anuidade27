@@ -191,13 +191,15 @@
     lista.hidden = false;
   }
   function escolher(o) {
+    const lista = document.querySelector('#anOpcoes'); if (lista) lista.innerHTML = '';
+    const info = document.querySelector('#anBuscaInfo'); if (info) info.textContent = '';
     if (A.CODIGO.test(o.codigo)) irParaCodigo(o.codigo, 'nome');
   }
 
   async function carregarMembro(codigo, via) {
     mostrar('#anCarregando');
     let json = null;
-    try { json = await A.get(via ? { acao: 'membro', c: codigo, via } : { acao: 'membro', c: codigo }); } catch (e) { json = null; }
+    try { json = await A.get(via ? { acao: 'membro', cod: codigo, via } : { acao: 'membro', cod: codigo }); } catch (e) { json = null; }
     if (!json) return mostrarEntrada('Não foi possível consultar agora. Verifique a internet e tente de novo.');
     if (!json.ok || !json.membro || !A.oficina(json.membro.oficina)) {
       try { localStorage.removeItem(LS.codigo); } catch (e) { /* segue */ }
