@@ -259,8 +259,8 @@ function doPost_(e) {
         } else if (d.acao === 'cobrado') {
           sh.getRange(l, COL['Última cobrança em']).setValue(agora);
         }
-        const rotulo = { confirmar: 'confirmado', isentar: 'isento', reabrir: 'reaberto' }[d.acao];
-        if (rotulo) sh.getRange(l, COL['Observação do tesoureiro']).setValue(texto_((it.obs ? it.obs + ' · ' : '') + rotulo + ' por ' + quem + ' em ' + Utilities.formatDate(agora, 'America/Cuiaba', 'dd/MM HH:mm'), 300));
+        /* observação: só o texto digitado; vazio na reabertura limpa. Quem fez fica na aba Registro do painel. */
+        if (it.obs || d.acao === 'reabrir') sh.getRange(l, COL['Observação do tesoureiro']).setValue(texto_(it.obs || '', 300));
         registrarPainel_(quem, d.acao, it.codigo, sh.getRange(l, COL['Nome']).getValue(), it.obs || '');
         feitos.push(it.codigo);
       });
