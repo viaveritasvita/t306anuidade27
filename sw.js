@@ -11,7 +11,7 @@
 /* Prefixo próprio do T306: o CGG03 usa outro, e os dois sites dividem a
    origem viaveritasvita.github.io (um não apaga o cache do outro). */
 const PREFIXO = 't306-anuidade27-';
-const CACHE = PREFIXO + 'v5';
+const CACHE = PREFIXO + 'v6';
 
 const APP_SHELL = [
   './',

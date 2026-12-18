@@ -14,7 +14,7 @@
    - POST {acao:'registrar'}       → "Pix gerado" + centavos de identificação.
    - POST {acao:'pago'}            → "Pagamento informado".
    - POST {acao:'comprovante'}     → foto/PDF no Drive, ligado ao membro.
-   Painel (com a senha CHAVE_PAINEL):
+   Painel (com uma das senhas de USUARIOS_PAINEL):
    - GET  ?acao=listar&chave=SENHA → todos os membros.
    - POST {acao:'confirmar'|'isentar'|'reabrir'|'cobrado', chave, itens:[{codigo, obs}]}
 
@@ -39,7 +39,10 @@ const VALOR_PADRAO = {
 const NOTA_RESUMO = '';
 
 /* Senha do painel.html deste site. Fica só aqui no Apps Script, nunca no GitHub. */
-const CHAVE_PAINEL = 'TROQUE-ESTA-SENHA';
+const USUARIOS_PAINEL = {
+  // 'senha': 'Nome de quem usa' (uma senha por pessoa; o painel mostra quem entrou)
+  'TROQUE-ESTA-SENHA': 'Tesoureiro',
+};
 
 const ABA = 'Membros';
 const ABA_IMPORTAR = 'Importar';
@@ -239,7 +242,8 @@ function doPost_(e) {
 
     /* ações do painel: exigem a senha */
     if (['confirmar', 'isentar', 'reabrir', 'cobrado'].indexOf(d.acao) >= 0) {
-      if (d.chave !== CHAVE_PAINEL || CHAVE_PAINEL === 'TROQUE-ESTA-SENHA') return json_({ ok: false, erro: 'senha incorreta' });
+      const quem = usuario_(d.chave);
+      if (!quem) return json_({ ok: false, erro: 'senha incorreta' });
       const feitos = [], ausentes = [];
       (d.itens || []).forEach(function (it) {
         const l = acharLinha_(sh, String(it.codigo || ''));
@@ -255,7 +259,9 @@ function doPost_(e) {
         } else if (d.acao === 'cobrado') {
           sh.getRange(l, COL['Última cobrança em']).setValue(agora);
         }
-        if (it.obs) sh.getRange(l, COL['Observação do tesoureiro']).setValue(texto_(it.obs, 300));
+        const rotulo = { confirmar: 'confirmado', isentar: 'isento', reabrir: 'reaberto' }[d.acao];
+        if (rotulo) sh.getRange(l, COL['Observação do tesoureiro']).setValue(texto_((it.obs ? it.obs + ' · ' : '') + rotulo + ' por ' + quem + ' em ' + Utilities.formatDate(agora, 'America/Cuiaba', 'dd/MM HH:mm'), 300));
+        registrarPainel_(quem, d.acao, it.codigo, sh.getRange(l, COL['Nome']).getValue(), it.obs || '');
         feitos.push(it.codigo);
       });
       return json_({ ok: true, feitos: feitos, naoEncontrados: ausentes });
@@ -358,7 +364,9 @@ function doGet_(e) {
   }
 
   if (q.acao === 'listar') {
-    if (q.chave !== CHAVE_PAINEL || CHAVE_PAINEL === 'TROQUE-ESTA-SENHA') return json_({ ok: false, erro: 'senha incorreta' });
+    const quem = usuario_(q.chave);
+    if (!quem) return json_({ ok: false, erro: 'senha incorreta' });
+    registrarEntrada_(quem);
     const dados = sh.getDataRange().getValues();
     const cab = dados.shift();
     const membros = dados.filter(function (r) { return r[0]; }).map(function (r) {
@@ -366,7 +374,7 @@ function doGet_(e) {
       cab.forEach(function (h, i) { o[h] = r[i] instanceof Date ? r[i].toISOString() : r[i]; });
       return o;
     });
-    return json_({ ok: true, membros: membros, atualizado: new Date().toISOString() });
+    return json_({ ok: true, usuario: quem, membros: membros, atualizado: new Date().toISOString() });
   }
 
   return json_({ ok: true, servico: 'Anuidade 2027 · ' + SIGLA });
@@ -480,4 +488,31 @@ function doGet(e) {
 }
 function doPost(e) {
   try { return doPost_(e); } catch (err) { console.error(err); return json_({ ok: false, erro: 'falha: ' + (err && err.message || err) }); }
+}
+
+/* ---------------- quem usa o painel ---------------- */
+function usuario_(chave) {
+  const k = String(chave || '');
+  if (!k || k === 'TROQUE-ESTA-SENHA') return '';
+  return Object.prototype.hasOwnProperty.call(USUARIOS_PAINEL, k) ? USUARIOS_PAINEL[k] : '';
+}
+/* Aba "Registro do painel": quem entrou e o que fez. Entrada repetida em 30 min não grava de novo. */
+function registrarPainel_(quem, acao, codigo, nome, obs) {
+  const ss = SpreadsheetApp.getActiveSpreadsheet();
+  let log = ss.getSheetByName('Registro do painel');
+  if (!log) {
+    log = ss.insertSheet('Registro do painel');
+    log.getRange(1, 1, 1, 6).setValues([['Data', 'Quem', 'Ação', 'Código', 'Irmão', 'Observação']])
+      .setFontWeight('bold').setBackground(COR_CABECALHO).setFontColor('#ffffff');
+    log.setFrozenRows(1);
+    log.getRange('A:A').setNumberFormat('dd/mm/yyyy hh:mm');
+  }
+  log.appendRow([new Date(), quem, acao, codigo || '', nome || '', texto_(obs || '', 300)]);
+}
+function registrarEntrada_(quem) {
+  const cache = CacheService.getScriptCache();
+  const k = 'entrou:' + quem;
+  if (cache.get(k)) return;
+  cache.put(k, '1', 1800);
+  registrarPainel_(quem, 'entrou no painel', '', '', '');
 }
