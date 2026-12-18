@@ -413,3 +413,4 @@ body:not([data-oficina]) .masthead h1 .title-accent { color: var(--gold-aged); }
 .an-tenho-codigo[open] summary { margin-bottom: 10px; }
 
 .an-valor-parte { font-size: 0.62em; font-weight: 400; opacity: 0.8; }
+.an-nw { white-space: nowrap; }
