@@ -297,7 +297,7 @@
   function montarPedido(base, centavos) {
     const m = state.membro;
     const valor = Math.round((base + centavos / 100) * 100) / 100;
-    const payload = A.pixOk(m.oficina) ? pixPayload(state.of.pix, valor, m.codigo) : '';
+    const payload = A.pixOk(m.oficina) ? pixPayload(state.of.pix, valor, '***') : '';
     return { codigo: m.codigo, base, centavos, valor, payload };
   }
 
