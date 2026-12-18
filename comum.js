@@ -95,7 +95,7 @@
       tesoureiro: nomeTesoureiro(sigla),
       assinatura: configurado(of.tesoureiro.nome) ? of.tesoureiro.nome + '\nTesoureiro' : 'Tesouraria do ' + of.nome,
     };
-    return of.mensagem.replace(/\{(\w+)\}/g, (x, k) => (campos[k] !== undefined ? campos[k] : x));
+    return of.mensagem.replace(/\{(\w+)\}/g, (x, k) => (campos[k] !== undefined ? campos[k] : x)).replace(/ \(\)/g, '');
   }
 
   /* Link pessoal do irmão: endereço público do config (urlPublica);

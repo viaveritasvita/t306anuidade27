@@ -417,3 +417,8 @@ body:not([data-oficina]) .masthead h1 .title-accent { color: var(--gold-aged); }
 
 .an-continuar { text-align: center; margin: 0 0 14px; }
 .an-continuar a { display: inline-block; padding: 10px 18px; border-radius: 999px; border: 1px solid currentColor; text-decoration: none; font-weight: 600; }
+
+.an-outras { margin-top: 12px; padding: 10px 12px; border-radius: 8px; background: #fdf3d8; color: #6b4a0e; }
+.an-outras p { margin: 0; }
+.an-outras p + p { margin-top: 6px; }
+.an-outras a { font-weight: 600; color: inherit; }

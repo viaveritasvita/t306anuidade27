@@ -227,6 +227,7 @@
     const ref = m.referencia || C.referenciaPadrao;
     $('#anSaudacao').textContent = `Prezado ${of.tratamento} ${m.primeiroNome},`;
     $('#anReferencia').textContent = ref;
+    const ano = String(ref).match(/\d{4}/); const ac = $('#mhTitulo .title-accent'); if (ano && ac) ac.textContent = ano[0];
     if (cob && cob.valorHTML && !(Number(m.valor) > 0 && Number(m.valor) !== Number(cob.valorBRL))) $('#anValor').innerHTML = cob.valorHTML; // composição fixa do config
     else $('#anValor').textContent = cob ? A.valorTexto(m.oficina, ref, m.valor).replace(/, valor em reais a confirmar pelo Tesoureiro$/, '') : '';
     const st = m.status;
@@ -239,6 +240,20 @@
     $('#anPrazo').classList.toggle('is-atraso', A.atrasado(m.oficina, ref));
     $('#anPrazo').hidden = quitado || !prazo;
     $('#anTexto').textContent = cob ? cob.texto : 'Cobrança ainda não configurada no site. Fale com o Tesoureiro.';
+    /* outra cobrança em aberto do mesmo irmão (ex.: anuidade anterior) */
+    const outras = (m.outras || []).filter((o) => A.CODIGO.test(o.codigo));
+    const box = $('#anOutras');
+    box.innerHTML = '';
+    box.hidden = !outras.length;
+    outras.forEach((o) => {
+      const p = document.createElement('p');
+      const a = document.createElement('a');
+      a.href = '?c=' + o.codigo;
+      a.textContent = 'Ver e pagar';
+      a.addEventListener('click', (ev) => { ev.preventDefault(); irParaCodigo(o.codigo); });
+      p.append('Consta também em aberto: ' + o.referencia + (o.valor ? ', ' + A.brl(o.valor) : '') + '. ', a);
+      box.appendChild(p);
+    });
 
     const reais = A.valorPix(m.oficina, ref, m.valor);
     const aberto = st === 'Em aberto' || st === 'Pix gerado';

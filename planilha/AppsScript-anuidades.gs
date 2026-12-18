@@ -241,6 +241,40 @@ function doPost_(e) {
     const agora = new Date();
 
     /* ações do painel: exigem a senha */
+    /* painel: nova cobrança (ex.: anuidade anterior, chamada de capital) a partir da linha do irmão.
+       itens: [{ codigo, referencia, valor, obs }]; copia oficina, nome, WhatsApp e e-mail; não repete a mesma referência. */
+    if (d.acao === 'novaCobranca') {
+      const quem = usuario_(d.chave);
+      if (!quem) return json_({ ok: false, erro: 'senha incorreta' });
+      const todas = linhas_(sh);
+      const usados = {};
+      todas.forEach(function (x) { if (x[0]) usados[x[0]] = true; });
+      const criados = [], ignorados = [];
+      (d.itens || []).forEach(function (it) {
+        const l = acharLinha_(sh, String(it.codigo || ''));
+        const ref = texto_(it.referencia, 60);
+        const valor = Math.round((Number(it.valor) || 0) * 100) / 100;
+        if (!l || !ref || !(valor > 0)) { ignorados.push(it.codigo); return; }
+        const r = sh.getRange(l, 1, 1, CABECALHO.length).getValues()[0];
+        const ja = todas.some(function (x) {
+          return x[COL['Oficina'] - 1] === r[COL['Oficina'] - 1] && chave_(x[COL['Nome'] - 1]) === chave_(r[COL['Nome'] - 1]) && x[COL['Referência'] - 1] === ref;
+        });
+        if (ja) { ignorados.push(it.codigo); return; }
+        const nova = CABECALHO.map(function () { return ''; });
+        const cod = novoCodigo_(usados);
+        nova[COL['Código'] - 1] = cod;
+        ['Oficina', 'Nome', 'WhatsApp', 'E-mail'].forEach(function (h) { nova[COL[h] - 1] = r[COL[h] - 1]; });
+        nova[COL['Referência'] - 1] = ref;
+        nova[COL['Valor (R$)'] - 1] = valor;
+        nova[COL['Status'] - 1] = 'Em aberto';
+        nova[COL['Observação do tesoureiro'] - 1] = texto_(it.obs || '', 300);
+        sh.getRange(sh.getLastRow() + 1, 1, 1, CABECALHO.length).setValues([nova]);
+        registrarPainel_(quem, 'nova cobrança: ' + ref, cod, r[COL['Nome'] - 1], it.obs || '');
+        criados.push(cod);
+      });
+      return json_({ ok: true, criados: criados, ignorados: ignorados });
+    }
+
     if (['confirmar', 'isentar', 'reabrir', 'cobrado'].indexOf(d.acao) >= 0) {
       const quem = usuario_(d.chave);
       if (!quem) return json_({ ok: false, erro: 'senha incorreta' });
@@ -349,6 +383,7 @@ function doGet_(e) {
       valorPix: Number(v('Valor do Pix (R$)')) || null,
       status: v('Status') || 'Em aberto',
       comprovante: !!v('Comprovante'),
+      outras: outras_(sh, c, v('Nome'), v('Oficina')),
     } });
   }
 
@@ -359,7 +394,8 @@ function doGet_(e) {
     const achados = linhas_(sh).filter(function (r) { return r[0] && casa_(r[COL['Nome'] - 1], partes); });
     if (achados.length > 8) return json_({ ok: true, muitos: true, opcoes: [] });
     return json_({ ok: true, opcoes: achados.map(function (r) {
-      return { codigo: r[0], rotulo: String(r[COL['Nome'] - 1]).trim() };
+      const ref = r[COL['Referência'] - 1];
+      return { codigo: r[0], rotulo: String(r[COL['Nome'] - 1]).trim() + (ref && ref !== REFERENCIA_PADRAO ? ' · ' + ref : '') };
     }) });
   }
 
@@ -515,4 +551,16 @@ function registrarEntrada_(quem) {
   if (cache.get(k)) return;
   cache.put(k, '1', 1800);
   registrarPainel_(quem, 'entrou no painel', '', '', '');
+}
+
+/* Outras cobranças em aberto do mesmo irmão (mesmo nome e oficina), para a página avisar. */
+function outras_(sh, codigo, nome, oficina) {
+  const k = chave_(nome);
+  return linhas_(sh).filter(function (x) {
+    return x[0] && x[0] !== codigo && x[COL['Oficina'] - 1] === oficina && chave_(x[COL['Nome'] - 1]) === k
+      && ['Confirmado', 'Isento'].indexOf(x[COL['Status'] - 1]) < 0;
+  }).map(function (x) {
+    return { codigo: x[0], referencia: x[COL['Referência'] - 1] || REFERENCIA_PADRAO,
+      valor: Number(x[COL['Valor (R$)'] - 1]) || null, status: x[COL['Status'] - 1] || 'Em aberto' };
+  });
 }

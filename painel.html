@@ -215,7 +215,7 @@ td.acoes .btn{margin:0 4px 4px 0}
     var semValor = cobraveis.filter(function (m) { return valorBase(m) == null; }).length;
     var conf = base.filter(function (m) { return m['Status'] === 'Confirmado'; });
     $('#kpis').innerHTML = [
-      ['Membros', base.length, ''],
+      ['Cobranças', base.length, ''],
       ['Pagos (confirmados)', conf.length, 'ok'],
       ['Pagamento informado', cnt(function (m) { return m['Status'] === 'Pagamento informado'; }), 'amb'],
       ['Em aberto', cnt(ABERTO), 'err'],
@@ -382,7 +382,16 @@ td.acoes .btn{margin:0 4px 4px 0}
 
   /* ---------- relatório para o grupo: quem pagou por nome, o resto só em números ---------- */
   function relatorio() {
-    var todos = DADOS.filter(function (m) { return m['Código']; });
+    var padrao = A.C.referenciaPadrao || 'Anuidade 2027';
+    var todos = DADOS.filter(function (m) { return m['Código'] && (m['Referência'] || padrao) === padrao; });
+    var outrasRefs = {};
+    DADOS.forEach(function (m) {
+      var r = m['Referência'] || padrao;
+      if (!m['Código'] || r === padrao) return;
+      outrasRefs[r] = outrasRefs[r] || { t: 0, p: 0 };
+      outrasRefs[r].t++;
+      if (m['Status'] === 'Confirmado') outrasRefs[r].p++;
+    });
     var conta = function (st) { return todos.filter(function (m) { return m['Status'] === st; }); };
     var pagos = conta('Confirmado').map(function (m) { return String(m['Nome']).trim(); }).sort(function (a, b) { return a.localeCompare(b, 'pt-BR'); });
     var informados = conta('Pagamento informado').length;
@@ -398,6 +407,7 @@ td.acoes .btn{margin:0 4px 4px 0}
     linhas.push('Em aberto: ' + abertos);
     if (aconf) linhas.push('A confirmar: ' + aconf);
     if (isentos) linhas.push('Isentos: ' + isentos);
+    Object.keys(outrasRefs).forEach(function (r) { linhas.push(r + ' (pendências): ' + outrasRefs[r].p + ' de ' + outrasRefs[r].t + ' quitadas'); });
     linhas.push('', 'Quem ainda não pagou pode usar o link pessoal ou buscar o nome em ' + (A.C.urlPublica && !/^COLE_/.test(A.C.urlPublica) ? A.C.urlPublica : location.href.replace(/painel\.html.*$/, '')));
     copiar(linhas.join(String.fromCharCode(10)));
   }
