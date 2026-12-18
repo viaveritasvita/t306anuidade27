@@ -89,6 +89,7 @@
       valor: valorTexto(sigla, ref, m['Valor (R$)']),
       prazo: dataBR((cobranca(sigla, ref) || {}).prazo),
       situacaoPrazo: situacaoPrazo(sigla, ref),
+      composicao: (cobranca(sigla, ref) || {}).composicao ? cobranca(sigla, ref).composicao + '\n\n' : '',
       link,
       codigo: m['Código'],
       oficina: of.nome,
